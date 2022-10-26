@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXERCICES DE STYLE (D'UN PARSER) — Laboratorio Oulipiano de Sintaxis</title>
+  <meta name="description" content="Un mismo parser sintáctico incremental reescrito como ejercicio de estilo en 35 lenguajes de programación. Inspirado en Raymond Queneau.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-wrapper">
+        <div class="brand-sigil">ES</div>
+        <div class="brand-titles">
+          <h1>EXERCICES DE STYLE (D'UN PARSER) <span class="brand-version">v2.0.0</span></h1>
+          <p class="brand-subtitle">Un mismo parser sintáctico incremental reescrito bajo las restricciones de 35 lenguajes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="https://github.com/lorenhey/exercices-de-style-dun-parser" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+          GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Queneau -->
+  <aside class="doctrine-banner">
+    <div class="doctrine-inner">
+      <div>
+        <span class="doctrine-icon">📖</span>
+        <strong>Principio Oulipiano (Raymond Queneau, 1947):</strong>
+        <span class="doctrine-rule">INVARIANTE: un parser sintáctico incremental</span>
+        <span>➔</span>
+        <span class="doctrine-rule">VARIACIÓN: el lenguaje de programación y su contrainte</span>.
+        <em>¿Cuántas formas distintas puede adoptar un algoritmo sin dejar de ser reconocible?</em>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Layout Principal -->
+  <main class="main-layout">
+
+    <!-- Métricas Globales -->
+    <section class="metrics-grid">
+      <div class="metric-card accent-violet">
+        <div class="metric-header">
+          <span>Estilos / Puertos</span>
+          <span>🎭</span>
+        </div>
+        <div class="metric-val" id="metric-total-ports">35</div>
+        <div class="metric-sub">Lenguajes y dialectos explorados</div>
+      </div>
+
+      <div class="metric-card accent-amber">
+        <div class="metric-header">
+          <span>Paradigmas y Restricciones</span>
+          <span>📐</span>
+        </div>
+        <div class="metric-val" id="metric-paradigms">18</div>
+        <div class="metric-sub">De C y Prolog a Brainfuck y Malbolge</div>
+      </div>
+
+      <div class="metric-card accent-cyan">
+        <div class="metric-header">
+          <span>Reglas Gramaticales</span>
+          <span>🌳</span>
+        </div>
+        <div class="metric-val" id="metric-grammar-rules">43</div>
+        <div class="metric-sub">Sintaxis generativa binaria/unaria</div>
+      </div>
+
+      <div class="metric-card accent-emerald">
+        <div class="metric-header">
+          <span>Entradas Léxicas</span>
+          <span>📚</span>
+        </div>
+        <div class="metric-val" id="metric-lexicon-entries">74</div>
+        <div class="metric-sub">Vocabulario y morfología castellana</div>
+      </div>
+    </section>
+
+    <!-- Espacio de Trabajo Dividido: Parser en Vivo vs Galería de Estilos -->
+    <div class="workspace-split">
+
+      <!-- Panel Izquierdo: Banco de Pruebas del Parser V7 en Vivo -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>⚙️ Banco de Pruebas: Parser V7 en Vivo</span>
+          </h2>
+          <div style="display: flex; gap: 0.5rem;">
+            <span class="badge badge-emerald" id="parse-status-badge">✓ ANÁLISIS VÁLIDO (S)</span>
+            <span class="badge badge-dim" id="parse-tokens-badge">10 TOKENS</span>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Entrada de Oración -->
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="sentence-input" style="font-size: 0.8rem; font-weight: 600; color: var(--accent-violet);">
+              Oración a analizar incrementalmente (en castellano):
+            </label>
+            <textarea id="sentence-input" class="sentence-input" rows="3">El filósofo que escribió el tratado murió en el exilio.</textarea>
+          </div>
+
+          <!-- Selector Rápido de Oraciones del Corpus -->
+          <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Oraciones canónicas del corpus:</span>
+            <div class="corpus-chips">
+              <button class="chip-btn" data-sentence="El filósofo que escribió el tratado murió en el exilio.">
+                «El filósofo que escribió el tratado...»
+              </button>
+              <button class="chip-btn" data-sentence="La evidencia le sugiere al investigador una hipótesis alternativa.">
+                «La evidencia le sugiere al investigador...»
+              </button>
+              <button class="chip-btn" data-sentence="Las consecuencias que previeron los economistas nunca se materializaron.">
+                «Las consecuencias que previeron...»
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button id="parse-btn" class="btn btn-primary">
+              ⚡ Analizar Sintácticamente (CKY + Beam)
+            </button>
+          </div>
+
+          <!-- Pestañas de Visualización del Árbol -->
+          <nav class="tabs-nav">
+            <button class="tab-btn active-tab" data-tab="tab-tree-indent">Árbol Unicode Indentado</button>
+            <button class="tab-btn" data-tab="tab-tree-sexpr">S-Expression (Lisp AST)</button>
+            <button class="tab-btn" data-tab="tab-tokens">Desglose Léxico &amp; Tokens</button>
+          </nav>
+
+          <!-- Tab 1: Árbol Indentado -->
+          <div id="tab-tree-indent" class="tab-pane active-pane">
+            <pre class="tree-box" id="indented-tree-box"></pre>
+          </div>
+
+          <!-- Tab 2: S-Expression -->
+          <div id="tab-tree-sexpr" class="tab-pane">
+            <pre class="code-box" id="sexpr-tree-box"></pre>
+          </div>
+
+          <!-- Tab 3: Tokens -->
+          <div id="tab-tokens" class="tab-pane">
+            <div style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 6px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left;">
+                <thead style="background: var(--bg-card); color: var(--accent-amber);">
+                  <tr>
+                    <th style="padding: 0.5rem 0.75rem;">#</th>
+                    <th style="padding: 0.5rem 0.75rem;">Token</th>
+                    <th style="padding: 0.5rem 0.75rem;">Categorías Léxicas</th>
+                  </tr>
+                </thead>
+                <tbody id="tokens-table-body">
+                  <!-- Inyectado por JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Panel Derecho: Galería Queneau & Inspector de Puerto -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>🎭 Le Musée: Galería de los 35 Estilos</span>
+          </h2>
+          <span class="badge badge-violet" id="ports-count-badge">35 / 35</span>
+        </div>
+
+        <div class="panel-body">
+          <!-- Filtro de Puertos -->
+          <div class="ports-filter-bar">
+            <input type="text" id="ports-search-input" class="search-input" style="flex: 1;" placeholder="Buscar lenguaje (ej. Rust, Prolog, Brainfuck)...">
+            <select id="ports-category-select" class="filter-select">
+              <option value="ALL">Todas las familias (35)</option>
+              <option value="Estructural / Sistemas">Estructural / Sistemas</option>
+              <option value="Funcional Puro">Funcional Puro</option>
+              <option value="Lógico">Lógico</option>
+              <option value="Orientado a Objetos">Orientado a Objetos</option>
+              <option value="Histórico">Histórico / Arqueológico</option>
+              <option value="Esotérico / Minimalista">Esotérico (Brainfuck, etc.)</option>
+            </select>
+          </div>
+
+          <!-- Grilla de Puertos -->
+          <div class="ports-grid" id="ports-grid">
+            <!-- Inyectado por JS -->
+          </div>
+
+          <!-- Inspector del Puerto Seleccionado -->
+          <div style="background: var(--bg-inset); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <h3 id="inspector-lang-name" style="font-family: var(--font-serif); font-size: 1.15rem; color: #fff;">C (C99)</h3>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">
+                  Paradigma: <strong id="inspector-paradigm-text" style="color: var(--accent-violet);">Imperativo procedural</strong>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <span class="badge badge-amber" id="inspector-category-badge">Estructural / Sistemas</span>
+                <button id="copy-code-btn" class="btn btn-sm btn-amber" title="Copiar código al portapapeles">
+                  📋 Copiar Código
+                </button>
+              </div>
+            </div>
+
+            <div style="font-size: 0.82rem; color: var(--text-parchment); line-height: 1.4; background: rgba(0,0,0,0.3); padding: 0.6rem; border-radius: 4px; border-left: 3px solid var(--accent-amber);">
+              <strong>La Contrainte:</strong> <span id="inspector-contrainte-text">Gestión manual de memoria, arena de nodos, structs compactos.</span>
+            </div>
+
+            <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-dim);" id="inspector-main-file">
+              ports/c/parser_v7.c
+            </div>
+
+            <pre class="code-box" id="inspector-code-preview" style="max-height: 280px;"></pre>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Sección Comparadora Lado a Lado -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span>⚖️ Comparador Oulipiano: Dos Lenguajes, Un Mismo Algoritmo</span>
+        </h2>
+      </div>
+
+      <div class="panel-body">
+        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <label style="font-weight: 600; font-size: 0.82rem;">Lenguaje A:</label>
+            <select id="comparator-select-a" class="filter-select"></select>
+          </div>
+          <span style="color: var(--accent-violet); font-weight: bold;">VS</span>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <label style="font-weight: 600; font-size: 0.82rem;">Lenguaje B:</label>
+            <select id="comparator-select-b" class="filter-select"></select>
+          </div>
+        </div>
+
+        <div class="comparator-grid">
+          <!-- Columna A -->
+          <div class="comparator-box">
+            <h4 id="comparator-title-a" style="font-family: var(--font-serif); color: var(--accent-amber);">C (parser_v7.c)</h4>
+            <div id="comparator-contrainte-a" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+            <pre class="code-box" id="comparator-code-a" style="max-height: 320px;"></pre>
+          </div>
+
+          <!-- Columna B -->
+          <div class="comparator-box">
+            <h4 id="comparator-title-b" style="font-family: var(--font-serif); color: var(--accent-violet);">Prolog (parser_v7.pl)</h4>
+            <div id="comparator-contrainte-b" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+            <pre class="code-box" id="comparator-code-b" style="max-height: 320px;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Reconocedor Reducido (Corrientes q/v/.) -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span>🔬 Autómata Reducido — Verificador de Corrientes (q/v/.)</span>
+        </h2>
+        <div style="display: flex; gap: 0.5rem;">
+          <span class="badge badge-emerald" id="reduced-accept-badge">ACCEPT: TRUE</span>
+          <span class="badge badge-cyan" id="reduced-done-badge">DONE: TRUE</span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">
+          El benchmark mínimo común que conecta los puertos en lenguajes ultra-restrictivos (Brainfuck, Befunge, INTERCAL, Malbolge). Verifica la presencia obligatoria de al menos un verbo ('v') precedido o seguido de constituyentes nominales ('q') antes del punto terminal ('.').
+        </p>
+
+        <div class="reduced-box">
+          <label style="font-size: 0.8rem; font-weight: 600; color: var(--accent-amber);" for="reduced-input">
+            Corriente de prueba (caracteres q, v, .):
+          </label>
+          <input type="text" id="reduced-input" class="reduced-stream-input" value="qv." placeholder="Ej. qv., v., qqqvqqq., qq.">
+          <div id="reduced-explain" style="font-size: 0.82rem; color: #fff;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>EXERCICES DE STYLE (D'UN PARSER)</strong> • Homenaje a Raymond Queneau y el Oulipo • v2.0.0
+      </div>
+      <div style="font-family: var(--font-serif); font-style: italic; color: var(--text-muted);">
+        «INVARIANTE: un parser incremental. VARIACIÓN: el lenguaje de programación.»
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/exercices-bundle.js"></script>
+  <script src="ports/javascript/ParserV7.js"></script>
+  <script src="js/style-parser-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

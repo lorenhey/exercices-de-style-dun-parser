@@ -2,6 +2,11 @@
 
 > «Un mismo parser, reescrito una y otra vez bajo las restricciones de lenguajes de programación distintos.»
 
+[![Deploy GitHub Pages](https://github.com/lorenhey/exercices-de-style-dun-parser/actions/workflows/deploy.yml/badge.svg)](https://github.com/lorenhey/exercices-de-style-dun-parser/actions/workflows/deploy.yml)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-GitHub_Pages-violet.svg)](https://lorenhey.github.io/exercices-de-style-dun-parser/)
+
+**Laboratorio Interactivo y Galería de 35 Estilos en Vivo:** [https://lorenhey.github.io/exercices-de-style-dun-parser/](https://lorenhey.github.io/exercices-de-style-dun-parser/)
+
 ---
 
 ## De qué se trata
