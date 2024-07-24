@@ -1,8 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it using the metadata in this file."
+message: "Si usás este repositorio, citalo usando los metadatos de este archivo. / If you use this repository, please cite it using the metadata in this file."
 title: "Exercices de style (d’un parser)"
+abstract: "Un mismo parser sintáctico incremental reescrito como ejercicio de estilo en 35 lenguajes de programación. / The same incremental syntactic parser rewritten as an exercise in style across 35 programming languages."
 authors:
-  - name: "Loren"
-repository-code: "https://github.com/lorenhey/exercices-de-style-dun-parser"
-license: "CC0-1.0"
-date-released: "2026-08-10"
+  - name: "exercices-de-style-dun-parser contributors"

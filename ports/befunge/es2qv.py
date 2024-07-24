@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Conversor heurístico mínimo de oraciones en español a secuencias q/v/. para ports reducidos. / Minimal heuristic converter from Spanish sentences to q/v/. streams for reduced ports."""
 
 import re
 import sys

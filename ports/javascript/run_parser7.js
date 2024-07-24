@@ -18,7 +18,7 @@ const beam = process.argv.includes("--beam")
 
 const p = new ParserV7({ grammarPath, lexiconPath, beam });
 
-console.log("Ready. Pegá 1 oración por línea (CTRL+D para salir).");
+console.log("Listo. Pegá 1 oración por línea (CTRL+D para salir). / Ready. Paste 1 sentence per line (CTRL+D to exit).");
 
 const rl = readline.createInterface({
   input: process.stdin,

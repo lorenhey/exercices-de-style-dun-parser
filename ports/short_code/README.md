@@ -1,5 +1,19 @@
-# Port
+# Port — Short Code (1949)
 
-Source collected from the original parser draft.
+[Español](#español) · [English](#english)
 
-See the repository README for the common input/output contract and smoke-test commands.
+---
+
+## Español
+
+Código fuente recopilado del borrador original del parser para Short Code (1949).
+
+Consultá el `README.md` raíz del repositorio y `docs/manual_de_usuario.md` para ver el contrato común de entrada/salida y los comandos de smoke test.
+
+---
+
+## English
+
+Source collected from the original parser draft for Short Code (1949).
+
+See the repository root `README.md` and `docs/manual_de_usuario.md` for the common input/output contract and smoke-test commands.

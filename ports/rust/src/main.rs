@@ -1115,12 +1115,12 @@ fn emit_lex(
 
 fn usage() {
     println!(
-"Uso:
+"Uso / Usage:
   parser_v7 [--lex lexicon.json] [--grammar grammar.json]
            [--file corpus.txt | --text \"...\"] 
            [--beam 16] [--topk 1] [--trees] [--print] [--json out.json]
 
-Ejemplos:
+Ejemplos / Examples:
   parser_v7 --file corpus.txt --print --json out.json
   parser_v7 --text \"Los científicos lo estudiaron durante décadas sin comprenderlo.\" --trees --print
 "

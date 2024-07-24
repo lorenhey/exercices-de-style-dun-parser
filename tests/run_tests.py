@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal repository-level harness for shared parser fixtures."""
+"""Harness mínimo a nivel repositorio para fixtures y recursos compartidos del parser. / Minimal repository-level harness for shared parser fixtures."""
 
 from __future__ import annotations
 

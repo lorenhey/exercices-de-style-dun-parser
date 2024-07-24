@@ -1,6 +1,6 @@
 "use strict";
 
-const fs = require("fs");
+const fs = typeof require === "function" ? require("fs") : null;
 
 class ParserV7 {
   constructor({ grammarPath, lexiconPath, beam = 8 } = {}) {
@@ -33,8 +33,12 @@ class ParserV7 {
 
   // ---------- Public ----------
   loadResources(grammarPath, lexiconPath) {
-    const g = JSON.parse(fs.readFileSync(grammarPath, "utf8"));
-    const l = JSON.parse(fs.readFileSync(lexiconPath, "utf8"));
+    const g = (typeof grammarPath === "object" && grammarPath !== null)
+      ? grammarPath
+      : JSON.parse(fs.readFileSync(grammarPath, "utf8"));
+    const l = (typeof lexiconPath === "object" && lexiconPath !== null)
+      ? lexiconPath
+      : JSON.parse(fs.readFileSync(lexiconPath, "utf8"));
 
     const start = g.start ?? g.root ?? g.start_symbol ?? "S";
     this.startSym = this.intern(start);
@@ -541,4 +545,9 @@ class ParserV7 {
   }
 }
 
-module.exports = { ParserV7 };
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { ParserV7 };
+}
+if (typeof window !== "undefined") {
+  window.ParserV7 = ParserV7;
+}

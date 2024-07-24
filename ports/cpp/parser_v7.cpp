@@ -1236,11 +1236,11 @@ static void write_summary_json(const string& path, const EvalSummary& sum) {
 
 static void usage() {
   cout <<
-    "Uso:\n"
+    "Uso / Usage:\n"
     "  ./parser_v7 [--lex lexicon.json] [--grammar grammar.json]\n"
     "             [--file corpus.txt | --text \"...\"]\n"
     "             [--beam 16] [--topk 1] [--trees] [--print] [--json out.json]\n\n"
-    "Ejemplos:\n"
+    "Ejemplos / Examples:\n"
     "  ./parser_v7 --file corpus.txt --print --json out.json\n"
     "  ./parser_v7 --text \"Los científicos lo estudiaron durante décadas sin comprenderlo.\" --trees --print\n";
 }

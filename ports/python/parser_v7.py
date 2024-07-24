@@ -1,3 +1,5 @@
+"""Parser V7 (implementación de referencia en Python): parser CKY incremental con beam, rasgos y cierre unario. / Parser V7 (Python reference implementation): incremental CKY parser with beam pruning, features, and unary closure."""
+
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Tuple, Optional, Callable, Set, Any
